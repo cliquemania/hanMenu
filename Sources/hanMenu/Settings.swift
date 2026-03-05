@@ -15,7 +15,7 @@ struct Settings {
     }
 
     static var url: String {
-        get { defaults.string(forKey: Key.url.rawValue) ?? "http://homeassistant.local:8123/lovelace/escritorio" }
+        get { defaults.string(forKey: Key.url.rawValue) ?? "http://homeassistant.local:8123/lovelace/default_view" }
         set { defaults.set(newValue, forKey: Key.url.rawValue) }
     }
 

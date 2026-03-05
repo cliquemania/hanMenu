@@ -1,6 +1,7 @@
 .build/
 .swiftpm/
 hanMenu.app/
+dist/
 *.o
 *.d
 *~

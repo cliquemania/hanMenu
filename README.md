@@ -20,7 +20,7 @@ App leve para macOS que fica na barra superior e exibe o dashboard do Home Assis
 
 ## Instalacao rapida (sem compilar)
 
-1. Baixe o arquivo `dist/hanMenu.zip`
+1. Baixe o `hanMenu.zip` em [Releases](https://github.com/cliquemania/hanMenu/releases/latest)
 2. Descompacte
 3. Mova `hanMenu.app` para `~/Applications` ou `/Applications`
 4. Abra o app
@@ -74,7 +74,7 @@ As mudancas sao aplicadas em tempo real. Clique **Save** para salvar.
 O app vem configurado para carregar:
 
 ```
-http://homeassistant.local:8123/lovelace/escritorio
+http://homeassistant.local:8123/lovelace/default_view
 ```
 
 Altere nas Settings para apontar para o seu dashboard.
