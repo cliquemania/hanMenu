@@ -1,0 +1,7 @@
+.build/
+.swiftpm/
+hanMenu.app/
+*.o
+*.d
+*~
+.DS_Store

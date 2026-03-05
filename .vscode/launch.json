@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:hanMenu}",
+            "name": "Debug hanMenu",
+            "target": "hanMenu",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug hanMenu"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:hanMenu}",
+            "name": "Release hanMenu",
+            "target": "hanMenu",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release hanMenu"
+        }
+    ]
+}
