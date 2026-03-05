@@ -66,6 +66,7 @@ Clique direito no icone > **Settings**:
 | **Header height** | Altura do header a esconder (padrao: 58px) |
 | **Margin Top** | Margem superior do conteudo (-100 a 100px) |
 | **Margin Bottom** | Margem inferior do conteudo (-100 a 100px) |
+| **Iniciar com o Mac** | Abre o app automaticamente ao ligar o Mac |
 
 As mudancas sao aplicadas em tempo real. Clique **Save** para salvar.
 
@@ -81,8 +82,9 @@ Altere nas Settings para apontar para o seu dashboard.
 
 ## Iniciar com o Mac
 
-1. Abra **Ajustes do Sistema** > **Geral** > **Itens de Abertura e Extensoes**
-2. Na secao "Abrir no Inicio de Sessao", adicione `hanMenu.app`
+Clique direito no icone > **Settings** > marque **Iniciar com o Mac** > **Save**.
+
+O app usa `SMAppService` para se registrar automaticamente nos Itens de Abertura do macOS.
 
 ## Estrutura do projeto
 
