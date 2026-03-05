@@ -1,4 +1,5 @@
 import Foundation
+import ServiceManagement
 
 @MainActor
 struct Settings {
@@ -56,5 +57,20 @@ struct Settings {
     static var marginBottom: CGFloat {
         get { defaults.double(forKey: Key.marginBottom.rawValue) }
         set { defaults.set(newValue, forKey: Key.marginBottom.rawValue) }
+    }
+
+    static var launchAtLogin: Bool {
+        get { SMAppService.mainApp.status == .enabled }
+        set {
+            do {
+                if newValue {
+                    try SMAppService.mainApp.register()
+                } else {
+                    try SMAppService.mainApp.unregister()
+                }
+            } catch {
+                print("Launch at login error: \(error)")
+            }
+        }
     }
 }

@@ -81,8 +81,8 @@ Altere nas Settings para apontar para o seu dashboard.
 
 ## Iniciar com o Mac
 
-1. Abra **Ajustes do Sistema** > **Geral** > **Itens de Inicio**
-2. Clique **+** e selecione `hanMenu.app`
+1. Abra **Ajustes do Sistema** > **Geral** > **Itens de Abertura e Extensoes**
+2. Na secao "Abrir no Inicio de Sessao", adicione `hanMenu.app`
 
 ## Estrutura do projeto
 

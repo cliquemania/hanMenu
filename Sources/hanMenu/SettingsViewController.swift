@@ -13,23 +13,24 @@ class SettingsViewController: NSViewController {
     private var marginTopLabel: NSTextField!
     private var marginBottomSlider: NSSlider!
     private var marginBottomLabel: NSTextField!
+    private var launchAtLoginCheck: NSButton!
 
     var onLiveUpdate: (() -> Void)?
     var onSave: (() -> Void)?
 
     override func loadView() {
-        view = NSView(frame: NSRect(x: 0, y: 0, width: 320, height: 410))
+        view = NSView(frame: NSRect(x: 0, y: 0, width: 320, height: 440))
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        preferredContentSize = NSSize(width: 320, height: 410)
+        preferredContentSize = NSSize(width: 320, height: 440)
         setupUI()
         loadSettings()
     }
 
     private func setupUI() {
-        var y: CGFloat = 375
+        var y: CGFloat = 405
 
         // Title
         let titleLabel = makeLabel("Options", bold: true, size: 16)
@@ -121,7 +122,13 @@ class SettingsViewController: NSViewController {
         marginBottomLabel = makeLabel("0", bold: false, size: 11)
         marginBottomLabel.frame = NSRect(x: 272, y: y, width: 36, height: 18)
         view.addSubview(marginBottomLabel)
-        y -= 40
+        y -= 32
+
+        // Launch at login
+        launchAtLoginCheck = NSButton(checkboxWithTitle: "Iniciar com o Mac", target: nil, action: nil)
+        launchAtLoginCheck.frame = NSRect(x: 20, y: y, width: 280, height: 20)
+        view.addSubview(launchAtLoginCheck)
+        y -= 36
 
         // Save button
         let saveButton = NSButton(frame: NSRect(x: 20, y: y, width: 280, height: 36))
@@ -146,6 +153,7 @@ class SettingsViewController: NSViewController {
         marginBottomSlider.doubleValue = Double(Settings.marginBottom)
         marginTopLabel.stringValue = "\(Int(Settings.marginTop))"
         marginBottomLabel.stringValue = "\(Int(Settings.marginBottom))"
+        launchAtLoginCheck.state = Settings.launchAtLogin ? .on : .off
     }
 
     @objc private func liveChanged(_ sender: Any?) {
@@ -174,6 +182,7 @@ class SettingsViewController: NSViewController {
         Settings.headerHeight = CGFloat(Int(headerHeightField.stringValue) ?? 58)
         Settings.marginTop = CGFloat(marginTopSlider.doubleValue)
         Settings.marginBottom = CGFloat(marginBottomSlider.doubleValue)
+        Settings.launchAtLogin = launchAtLoginCheck.state == .on
         onSave?()
     }
 
